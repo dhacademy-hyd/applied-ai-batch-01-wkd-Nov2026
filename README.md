@@ -1,0 +1,214 @@
+# Applied AI Engineering
+
+## Batch 01 WKD November 2026
+
+**Trainer:** Dawood Hussain · **DH Academy**
+
+Independent classroom notebooks and local application POCs for Applied AI Engineering.
+Each POC includes its own code, requirements and configuration template. Notebooks contain
+their own helper functions and example data; no other notebook or app needs to run first.
+
+## Sessions
+
+| Session | Materials |
+|---|---|
+| 01 — Prompt Engineering and LLM Applications | [Open Session 01](session-01-prompt-engineering/README.md) |
+
+Session 01 includes zero-shot and few-shot prompting, reusable prompt templates, Pydantic
+validation, confidence review, prompt caching, document injection, a local invoice-processing
+lab, chain-of-thought prompting and direct user-prompt injection. New sessions will be added
+as separate folders in this repository.
+
+## Set up a Windows laptop
+
+### 1 Install Git for Windows
+
+1. Download the installer from [Git for Windows](https://git-scm.com/install/windows).
+2. Run it, retaining the recommended option that makes Git available from the command line.
+3. Close and reopen PowerShell and VS Code after installation.
+4. Check that Git is available:
+
+```powershell
+git --version
+```
+
+It should display a Git version. Cloning this public repository does not require an API key
+or write access to the repository.
+
+### 2 Install Python 3.12
+
+Use Python 3.12 to match the course's verified environment. If `py -3.12 --version` already
+works, continue to step 3.
+
+Install the official [Python install manager](https://www.python.org/downloads/windows/),
+reopen PowerShell, then run:
+
+```powershell
+py install 3.12
+py -3.12 --version
+```
+
+The second command must show `Python 3.12.x`. If an older Python launcher owns `py`, use
+`pymanager install 3.12` from the current install manager. If you already have Python 3.12
+available as `python`, you can create environments using `python -m venv .venv` instead.
+
+### 3 Install VS Code and Microsoft extensions
+
+Install [Visual Studio Code](https://code.visualstudio.com/download). Open Extensions with
+**Ctrl+Shift+X** and install the following extensions published by **Microsoft**:
+
+| Extension | ID | Use |
+|---|---|---|
+| Python | `ms-python.python` | Python interpreter selection and editing |
+| Jupyter | `ms-toolsai.jupyter` | Open and run `.ipynb` files |
+| Pylance | `ms-python.vscode-pylance` | Recommended code completion and type information |
+
+Reload VS Code if prompted. These extensions do not replace installing Python and the POC's packages.
+
+### 4 Clone the course repository
+
+Open PowerShell in a folder where you want to keep the course, then run:
+
+```powershell
+git clone https://github.com/dhacademy-hyd/applied-ai-batch-01-wkd-Nov2026.git
+cd applied-ai-batch-01-wkd-Nov2026
+```
+
+This creates a local copy of the repository. You do not need to create your own GitHub
+repository to run the examples. Alternatively, use GitHub's **Code > Download ZIP**, then
+extract it before opening any files.
+
+### 5 Open one POC and install its dependencies
+
+For the first notebook, navigate to:
+
+```powershell
+cd session-01-prompt-engineering\01_zero_shot_prompting
+```
+
+In VS Code, use **File > Open Folder** and select this individual POC folder. Open a new
+terminal there and run:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+These commands invoke the virtual environment directly. You do not need to activate it or
+change PowerShell's execution policy. Repeat the environment/package setup for another POC
+when you want to run that POC; its requirements are listed in its own folder.
+
+### 6 Create your local OpenRouter configuration
+
+Real `.env` files are intentionally excluded from GitHub. Copy the supplied blank-key template:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Edit and save `.env` in VS Code:
+
+```dotenv
+OPENROUTER_API_KEY=your_own_openrouter_api_key
+OPENROUTER_MODEL=openai/gpt-4.1-mini
+OPENROUTER_RESPONSE_FORMAT=json_schema
+```
+
+Use your own [OpenRouter account](https://openrouter.ai/), API key and prepaid credits for live
+model calls. The [detailed setup guide](session-01-prompt-engineering/VSCODE_SETUP.md#6-create-a-personal-openrouter-account-and-buy-api-credits)
+explains account creation, credit purchases, API keys and spending limits.
+
+Keep your real key only in the local ignored `.env`, not in notebook code or outputs. The
+same personal key can be used in several POC `.env` files. No POC reads another POC's configuration.
+
+### 7 Select the interpreter and notebook kernel
+
+1. Press **Ctrl+Shift+P**, run **Python: Select Interpreter**, and choose the POC's
+   `.venv\Scripts\python.exe`. Browse to it if it is not listed.
+2. Open the `.ipynb` file.
+3. Click **Select Kernel** in the upper-right corner, choose **Python Environments** if
+   prompted, then select the same `.venv`.
+4. Check that the correct Python is being used with a temporary notebook cell:
+
+```python
+import sys
+from pathlib import Path
+print(sys.executable)
+print(Path.cwd())
+```
+
+The executable should point to your intended `.venv`. The working folder should normally
+be the selected POC. If the notebook's printed `.env` path is wrong, update its `ENV_PATH`
+to the actual local file path.
+
+### 8 Run the notebook
+
+- Begin with `LIVE = False` and execute cells from top to bottom using the Run button or
+  **Shift+Enter**. Every notebook is independent.
+- For real API calls, set `LIVE = True`, rerun the setup cell and then execute later cells.
+- A kernel restart clears variables: rerun earlier cells before using their functions.
+- JupyterLab and a manually started Jupyter server are not required for VS Code's notebook editor.
+- Webpage downloading is separate from model calls. In POC 01, `PAGE_URL = ''` uses the
+  embedded technical page without internet access; a populated URL downloads that page.
+- Optional benchmark/attack loops have separate toggles and list their additional requests.
+
+### 9 Run an application POC
+
+Open an app's own folder, such as `05_confidence_human_review`. Create its `.venv`, install
+its requirements and create its `.env` using the preceding steps. Then launch it with:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open the local URL printed by Streamlit, normally `http://127.0.0.1:8501`. Leave the terminal
+running and press **Ctrl+C** to stop it. Start with **Offline demo** and a bundled fictional
+invoice; select OpenRouter when ready for a live call.
+
+## Get later session updates
+
+From your local repository, check your changes and pull the newest published materials:
+
+```powershell
+git status
+git pull --ff-only
+```
+
+If Git reports that local notebook edits conflict with incoming files, keep a separate practice
+copy or commit your work on your own branch before updating. Do not discard your work to update.
+Your ignored local `.env` files are not supplied or updated by this repository.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `git` is not recognized | Install Git for Windows, then reopen the terminal and VS Code. |
+| Python runtime not found | Install Python 3.12 and verify `py -3.12 --version`. |
+| `requirements.txt` not found | Open the individual POC folder and check the terminal location. |
+| `ModuleNotFoundError` | Install requirements with that POC's environment and select the same notebook kernel. |
+| No Python kernel | Install the notebook requirements, including `ipykernel`, and reselect the kernel. |
+| PowerShell blocks activation | Use the explicit `.venv\Scripts\python.exe` commands; activation is unnecessary. |
+| Notebook opens as JSON | Enable Microsoft's Jupyter extension and use **Reopen Editor With > Jupyter Notebook**. |
+| OpenRouter 401 | Check the key and the `.env` file location. |
+| OpenRouter 402 | Check the account balance and API key spending cap. |
+| Unsupported JSON output format | Choose a compatible endpoint, or explicitly select `json_object` / `prompt_only` as supported by the POC. |
+| Approval stays disabled | Enter a reviewer name and resolve the displayed checks. In the low-confidence sample, the correct total is 11800. |
+
+See the [full Windows setup and OpenRouter guide](session-01-prompt-engineering/VSCODE_SETUP.md)
+for more detail.
+
+## Course notes
+
+All invoice PDFs are fictional training examples. Offline responses are simulated and identified
+as such. Model confidence is uncalibrated; human approval and independent validation remain
+necessary. These are classroom POCs, not a payment system. Use only fictional or authorized
+redacted documents for live model calls.
+
+## Official setup references
+
+- [Git for Windows](https://git-scm.com/install/windows)
+- [Python on Windows](https://docs.python.org/3/using/windows.html)
+- [VS Code notebooks](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)
+- [VS Code kernel selection](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management)
+- [OpenRouter quickstart](https://openrouter.ai/docs/quickstart)

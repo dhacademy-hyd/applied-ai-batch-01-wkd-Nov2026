@@ -1,0 +1,29 @@
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Environments, caches, output and internal preparation artifacts
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+output/
+.qa/
+.dashboard-qa/
+.publishing/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

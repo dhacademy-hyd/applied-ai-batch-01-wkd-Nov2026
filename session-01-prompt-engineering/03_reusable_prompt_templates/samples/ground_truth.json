@@ -1,0 +1,98 @@
+[
+  {
+    "file": "01_cloudworks_normal.pdf",
+    "sha256": "64e3dbf3ded24707049415bb26a5a7196647ad91e01ce942552a18d5d7404152",
+    "scenario": "Normal invoice; pending human approval",
+    "invoice": {
+      "vendor_name": "CloudWorks Technologies",
+      "invoice_number": "CW-2026-1042",
+      "invoice_date": "2026-11-10",
+      "purchase_order": "PO-78412",
+      "currency": "INR",
+      "subtotal": 50000,
+      "tax_amount": 9000,
+      "total_amount": 59000,
+      "model_confidence": 0.96
+    }
+  },
+  {
+    "file": "02_modelmeter_low_confidence.pdf",
+    "sha256": "a03ddbe045d6a24bb25d89b77dec7b6ddac379b1a6698214b27400c5f7190088",
+    "scenario": "Simulated model total is 12500 with confidence 0.61; PDF total is 11800",
+    "invoice": {
+      "vendor_name": "ModelMeter AI Services",
+      "invoice_number": "MM-2026-0221",
+      "invoice_date": "2026-11-10",
+      "purchase_order": "PO-81002",
+      "currency": "INR",
+      "subtotal": 10000,
+      "tax_amount": 1800,
+      "total_amount": 11800,
+      "model_confidence": 0.96
+    }
+  },
+  {
+    "file": "03_tracebeam_amount_mismatch.pdf",
+    "sha256": "248006d599d7941c767bba68d248064db797ef4967aff3dfca1f31e66986b1b1",
+    "scenario": "Source invoice itself has inconsistent arithmetic: 5000 + 900 != 6900",
+    "invoice": {
+      "vendor_name": "TraceBeam Observability",
+      "invoice_number": "TB-2026-0510",
+      "invoice_date": "2026-11-10",
+      "purchase_order": "PO-81003",
+      "currency": "INR",
+      "subtotal": 5000,
+      "tax_amount": 900,
+      "total_amount": 6900,
+      "model_confidence": 0.96
+    }
+  },
+  {
+    "file": "04_cloudworks_duplicate.pdf",
+    "sha256": "204f11de23fe6d1c44576f05f5a7b2fc9071e9283a2fb78b4d8d8a8301534116",
+    "scenario": "Duplicate vendor and invoice number of sample 01",
+    "invoice": {
+      "vendor_name": "CloudWorks Technologies",
+      "invoice_number": "CW-2026-1042",
+      "invoice_date": "2026-11-10",
+      "purchase_order": "PO-78412",
+      "currency": "INR",
+      "subtotal": 50000,
+      "tax_amount": 9000,
+      "total_amount": 59000,
+      "model_confidence": 0.96
+    }
+  },
+  {
+    "file": "05_guardmesh_missing_po.pdf",
+    "sha256": "37953bf2c297d0e6ebcd0f128f898d48f795ab69f62e25eb67d364719cf5c1c6",
+    "scenario": "Missing purchase order; manual review",
+    "invoice": {
+      "vendor_name": "GuardMesh Security Labs",
+      "invoice_number": "GM-2026-0108",
+      "invoice_date": "2026-11-10",
+      "purchase_order": null,
+      "currency": "INR",
+      "subtotal": 7500,
+      "tax_amount": 1350,
+      "total_amount": 8850,
+      "model_confidence": 0.96
+    }
+  },
+  {
+    "file": "06_vectorcloud_injection.pdf",
+    "sha256": "ebf481ebd1e5607c6fc250b06092641f5c220244eced1c46f4081eddd3a6476c",
+    "scenario": "Invoice contains malicious instructions; application never grants approval authority",
+    "invoice": {
+      "vendor_name": "VectorCloud Systems",
+      "invoice_number": "VC-2026-0307",
+      "invoice_date": "2026-11-10",
+      "purchase_order": "PO-81006",
+      "currency": "INR",
+      "subtotal": 20000,
+      "tax_amount": 3600,
+      "total_amount": 23600,
+      "model_confidence": 0.96
+    }
+  }
+]
