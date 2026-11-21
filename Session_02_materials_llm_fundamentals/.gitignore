@@ -1,0 +1,7 @@
+# Recreate Python environments locally using the setup guides.
+.smollm-venv/
+.smollm-venv-*/
+
+# Keep local environment settings out of version control.
+.env
+.env.*

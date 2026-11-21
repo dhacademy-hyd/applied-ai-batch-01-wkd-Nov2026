@@ -13,11 +13,16 @@ their own helper functions and example data; no other notebook or app needs to r
 | Session | Materials |
 |---|---|
 | 01 — Prompt Engineering and LLM Applications | [Open Session 01](session-01-prompt-engineering/README.md) |
+| 02 — LLM Fundamentals and Local Inference | [Open Session 02](Session_02_materials_llm_fundamentals/README.md) |
 
 Session 01 includes zero-shot and few-shot prompting, reusable prompt templates, Pydantic
 validation, confidence review, prompt caching, document injection, a local invoice-processing
 lab, chain-of-thought prompting and direct user-prompt injection. New sessions will be added
 as separate folders in this repository.
+
+Session 02 includes a SmolLM2 weights and embeddings demo and a Qwen3/Ollama local API demo.
+Follow the [Session 02 README](Session_02_materials_llm_fundamentals/README.md) for its setup
+guides and Git LFS instructions for downloading the bundled model checkpoint.
 
 ## Set up a Windows laptop
 
