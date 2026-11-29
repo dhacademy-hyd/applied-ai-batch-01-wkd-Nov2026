@@ -1,5 +1,7 @@
 # IT Helpdesk Ticket Triage and Reply Assistant
 
+[Session 03 overview](../README.md) · [Course overview](../../README.md)
+
 **Week 3 teaching POC — FastAPI, Jev classification, and reply drafts through OpenRouter.**
 Python 3.11+; verified on Windows with Python 3.13. Mock mode uses no provider keys or
 network calls after installation. Live mode uses one OpenRouter key for both models.
@@ -70,7 +72,7 @@ and npm to build the React UI; `frontend/package.json` specifies the supported N
 ### 1. Project folder and dependencies [first setup only; no provider credentials]
 
 ```powershell
-Set-Location -LiteralPath '<repository-path>\helpdesk-ticket-assistant'
+Set-Location -LiteralPath '<repository-path>\Session_03__FastAPI_for_AI_Applications\helpdesk-ticket-assistant'
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e '.[dev,notebook]'
 Set-Location frontend
@@ -117,7 +119,7 @@ Do not commit or share your real `.env`.
 Leave terminal 1 running. In a **second PowerShell terminal**, run:
 
 ```powershell
-Set-Location -LiteralPath '<repository-path>\helpdesk-ticket-assistant'
+Set-Location -LiteralPath '<repository-path>\Session_03__FastAPI_for_AI_Applications\helpdesk-ticket-assistant'
 Invoke-RestMethod 'http://127.0.0.1:8000/health'
 Start-Process 'http://127.0.0.1:8000/ui/'
 Start-Process 'http://127.0.0.1:8000/docs'
@@ -163,7 +165,7 @@ Open a **third PowerShell terminal**. Leave FastAPI in terminal 1 and JupyterLab
 running. In terminal 3:
 
 ```powershell
-Set-Location -LiteralPath '<repository-path>\helpdesk-ticket-assistant'
+Set-Location -LiteralPath '<repository-path>\Session_03__FastAPI_for_AI_Applications\helpdesk-ticket-assistant'
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe scripts/smoke_test.py
@@ -227,7 +229,7 @@ Python 3.11+ must be installed. The Windows dependency snapshot is for reference
 ### 1. Install and edit `.env` [no provider credentials for mock mode]
 
 ```bash
-cd "$HOME/applied-ai-batch-01-wkd-Nov2026/helpdesk-ticket-assistant"
+cd "$HOME/applied-ai-batch-01-wkd-Nov2026/Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant"
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev,notebook]'
 (cd frontend && npm ci && npm run build)
@@ -248,7 +250,7 @@ key if you already chose one. No key prompts are used. Installation needs intern
 Leave it running. Open a second Terminal window:
 
 ```bash
-cd "$HOME/applied-ai-batch-01-wkd-Nov2026/helpdesk-ticket-assistant"
+cd "$HOME/applied-ai-batch-01-wkd-Nov2026/Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant"
 curl --fail --silent http://127.0.0.1:8000/health
 open http://127.0.0.1:8000/ui/
 open http://127.0.0.1:8000/docs
@@ -276,7 +278,7 @@ sharing the notebook.
 Open a third Terminal window and leave the first two running:
 
 ```bash
-cd "$HOME/applied-ai-batch-01-wkd-Nov2026/helpdesk-ticket-assistant"
+cd "$HOME/applied-ai-batch-01-wkd-Nov2026/Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant"
 .venv/bin/python -m pytest -q
 .venv/bin/python -m ruff check .
 .venv/bin/python scripts/smoke_test.py
@@ -631,7 +633,7 @@ The npm lock records exact dependency versions.
 In a new PowerShell terminal (keep FastAPI running on port 8000):
 
 ```powershell
-Set-Location -LiteralPath '<repository-path>\helpdesk-ticket-assistant\frontend'
+Set-Location -LiteralPath '<repository-path>\Session_03__FastAPI_for_AI_Applications\helpdesk-ticket-assistant\frontend'
 npm ci
 npm run dev
 ```
@@ -656,7 +658,7 @@ in frontend source. The existing Node modules can be reused; rerun `npm ci` only
 On macOS, the equivalent optional development commands are:
 
 ```bash
-cd "$HOME/applied-ai-batch-01-wkd-Nov2026/helpdesk-ticket-assistant/frontend"
+cd "$HOME/applied-ai-batch-01-wkd-Nov2026/Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant/frontend"
 npm ci
 npm run dev
 ```

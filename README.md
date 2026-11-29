@@ -14,7 +14,7 @@ their own helper functions and example data; no other notebook or app needs to r
 |---|---|
 | 01 — Prompt Engineering and LLM Applications | [Open Session 01](session-01-prompt-engineering/README.md) |
 | 02 — LLM Fundamentals and Local Inference | [Open Session 02](Session_02_materials_llm_fundamentals/README.md) |
-| 03 — FastAPI Helpdesk Ticket Assistant | [Open Helpdesk Project](helpdesk-ticket-assistant/README.md) |
+| 03 — FastAPI for AI Applications | [Open Session 03](Session_03__FastAPI_for_AI_Applications/README.md) |
 
 Session 01 includes zero-shot and few-shot prompting, reusable prompt templates, Pydantic
 validation, confidence review, prompt caching, document injection, a local invoice-processing
@@ -25,9 +25,9 @@ Session 02 includes a SmolLM2 weights and embeddings demo and a Qwen3/Ollama loc
 Follow the [Session 02 README](Session_02_materials_llm_fundamentals/README.md) for its setup
 guides and Git LFS instructions for downloading the bundled model checkpoint.
 
-## Session 03 — FastAPI Helpdesk Ticket Assistant
+## Session 03 — FastAPI for AI Applications
 
-The [Helpdesk Ticket Assistant](helpdesk-ticket-assistant/README.md) adds a typed FastAPI
+The [Helpdesk Ticket Assistant](Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant/README.md) adds a typed FastAPI
 backend and a React ticket studio called Deskflow. It demonstrates ticket classification,
 policy-grounded reply drafts, Server-Sent Events (SSE), agent/viewer authorization, input
 validation, rate limiting, provider error handling, and tests. Replies are drafts for human
@@ -35,13 +35,13 @@ review; the application does not send messages or update real helpdesk tickets.
 
 Start in **mock mode** with synthetic tickets and no provider credentials. Live mode uses
 an OpenRouter key for Jev classification and the configured reply model. The project also
-includes a terminal demo and [learner notebook](helpdesk-ticket-assistant/learner_demo.ipynb).
+includes a terminal demo and [learner notebook](Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant/learner_demo.ipynb).
 
 After cloning, use Python 3.11+ (the course's Python 3.12 is suitable). From the repository
 root, create an environment and build the frontend with Node.js and npm:
 
 ```powershell
-Set-Location helpdesk-ticket-assistant
+Set-Location Session_03__FastAPI_for_AI_Applications\helpdesk-ticket-assistant
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e '.[dev,notebook]'
 Set-Location frontend
@@ -60,7 +60,7 @@ own local classroom key. Then start the backend from the same project folder:
 ```
 
 Open [Deskflow](http://127.0.0.1:8000/ui/) or [Swagger](http://127.0.0.1:8000/docs).
-Connect using your local gateway key. Follow the [project README](helpdesk-ticket-assistant/README.md)
+Connect using your local gateway key. Follow the [project README](Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant/README.md)
 for macOS setup, notebook steps, API examples, tests, and live configuration. The general
 POC setup below describes Session 01; this FastAPI project uses the commands above.
 
