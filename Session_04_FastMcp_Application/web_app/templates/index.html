@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content Generation Workshop</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">FastAPI and FastMCP workshop</p>
+    <h1>Turn a topic into learning material</h1>
+    <p class="intro">Generate an article, an educational newsletter, or ten questions and answers.</p>
+    <form id="generator">
+      <label for="title">Topic</label>
+      <input id="title" name="title" required maxlength="200" placeholder="Database indexing strategy" autocomplete="off">
+      <label for="kind">What would you like to create?</label>
+      <select id="kind" name="kind">
+        <option value="article">Article</option>
+        <option value="newsletter">Newsletter</option>
+        <option value="qa">Top 10 questions and answers</option>
+        <option value="pack">Complete learning pack</option>
+      </select>
+      <p class="hint">A single item makes one model request. A complete pack makes three. OpenRouter charges depend on your selected model.</p>
+      <button id="submit" type="submit">Generate content</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <pre id="error" class="error" role="alert" hidden></pre>
+    <section id="results" aria-label="Generated content"></section>
+    <p class="links"><a href="/docs">API documentation</a> <a href="/api/tools" target="_blank" rel="noopener">Discover MCP tools</a></p>
+  </main>
+  <script>
+    const form = document.getElementById('generator');
+    const status = document.getElementById('status');
+    const errorBox = document.getElementById('error');
+    const results = document.getElementById('results');
+    const button = document.getElementById('submit');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const kind = document.getElementById('kind').value;
+      if (!title) { document.getElementById('title').focus(); return; }
+      button.disabled = true;
+      errorBox.hidden = true;
+      results.replaceChildren();
+      status.textContent = kind === 'pack' ? 'Generating three items. This can take several minutes…' : 'Generating your content…';
+      try {
+        const response = await fetch(kind === 'pack' ? '/api/learning-pack' : `/api/generate/${kind}`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({title})
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          const detail = data.detail;
+          throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail, null, 2));
+        }
+        const items = kind === 'pack' ? Object.values(data.items) : [data];
+        for (const item of items) {
+          const card = document.createElement('article');
+          const heading = document.createElement('h2');
+          heading.textContent = item.kind === 'qa' ? 'Questions and answers' : item.kind[0].toUpperCase() + item.kind.slice(1);
+          const text = document.createElement('div');
+          // Render through the server's allowlist sanitizer, not a remote CDN.
+          const rendered = await fetch('/render', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({content: item.content})});
+          if (!rendered.ok) throw new Error('The generated content could not be formatted.');
+          text.innerHTML = await rendered.text();
+          const meta = document.createElement('p');
+          meta.className = 'hint'; meta.textContent = `Model: ${item.model}`;
+          card.append(heading, text, meta); results.append(card);
+        }
+        status.textContent = 'Your content is ready.';
+      } catch (error) {
+        status.textContent = 'The request failed.';
+        errorBox.textContent = error.message;
+        errorBox.hidden = false;
+      } finally { button.disabled = false; }
+    });
+  </script>
+</body>
+</html>
+

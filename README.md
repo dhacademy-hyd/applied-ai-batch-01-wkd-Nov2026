@@ -15,6 +15,7 @@ their own helper functions and example data; no other notebook or app needs to r
 | 01 — Prompt Engineering and LLM Applications | [Open Session 01](session-01-prompt-engineering/README.md) |
 | 02 — LLM Fundamentals and Local Inference | [Open Session 02](Session_02_materials_llm_fundamentals/README.md) |
 | 03 — FastAPI for AI Applications | [Open Session 03](Session_03__FastAPI_for_AI_Applications/README.md) |
+| 04 — FastMCP Application | [Open Session 04](Session_04_FastMcp_Application/README.md) |
 
 Session 01 includes zero-shot and few-shot prompting, reusable prompt templates, Pydantic
 validation, confidence review, prompt caching, document injection, a local invoice-processing
@@ -62,11 +63,70 @@ own local classroom key. Then start the backend from the same project folder:
 Open [Deskflow](http://127.0.0.1:8000/ui/) or [Swagger](http://127.0.0.1:8000/docs).
 Connect using your local gateway key. Follow the [project README](Session_03__FastAPI_for_AI_Applications/helpdesk-ticket-assistant/README.md)
 for macOS setup, notebook steps, API examples, tests, and live configuration. The general
-POC setup below describes Session 01; this FastAPI project uses the commands above.
+POC setup below describes Session 01; Session 03 uses the commands above, and Session 04
+uses its own setup below.
 
 Real `.env` files, installed dependencies, caches, and generated frontend builds are
 excluded from GitHub. Notebook outputs are cleared; `.env.example` contains placeholders
 only. Build the UI locally after cloning; Swagger and the Python demos work without it.
+
+## Session 04 — FastMCP Application
+
+The [Content Generation Workshop](Session_04_FastMcp_Application/README.md) builds a FastMCP
+server with three tools: `generate_article`, `generate_newsletter`, and `generate_top10_qa`.
+A FastAPI web application and an independent command-line client discover and call those
+tools over MCP. Only the MCP server calls OpenRouter; the clients select tools explicitly
+in Python code.
+
+The project includes typed inputs and structured results, MCP tool discovery, a browser
+form, Swagger endpoints, safe Markdown rendering, provider error handling, pinned
+dependencies, and automated tests. See the [participant guide](Session_04_FastMcp_Application/docs/MCP_Participant_Guide.docx)
+for MCP concepts, exercises, interview questions, and the application case study, and the
+[verification record](Session_04_FastMcp_Application/VALIDATION.md) for the project's checks.
+
+Use Python 3.11 to 3.14; this project was verified on Windows with Python 3.13.
+From the repository root, set up a separate environment and configure your own OpenRouter
+key and text/chat model:
+
+```powershell
+Set-Location Session_04_FastMcp_Application
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+Save `.env` with your `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`, then start the MCP server
+from the Session 04 folder in Terminal 1:
+
+```powershell
+.\.venv\Scripts\python.exe -m content_mcp.server
+```
+
+Open Terminal 2 in the same Session 04 folder and start the FastAPI client:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn web_app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open the [browser form](http://127.0.0.1:8000/), [Swagger UI](http://127.0.0.1:8000/docs),
+or [tool discovery endpoint](http://127.0.0.1:8000/api/tools). FastAPI connects to the MCP
+server at `http://127.0.0.1:8001/mcp`. Tool discovery works without a configured provider
+key; generation requires your OpenRouter configuration and may incur model charges.
+The newsletter is a topic digest rather than a search for current news.
+
+Run the automated checks from the Session 04 folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m tests.http_smoke
+```
+
+Both checks use mocked provider responses and make no live OpenRouter calls. Follow the
+[Session 04 README](Session_04_FastMcp_Application/README.md) for command-line client usage,
+REST examples, configuration options, and troubleshooting. When following its original
+trainer-machine path examples, use your cloned `Session_04_FastMcp_Application` folder.
+Stop any earlier session's services before reusing ports 8000 and 8001.
 
 ## Set up a Windows laptop
 
