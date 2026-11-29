@@ -1,0 +1,17 @@
+[
+  {
+    "name": "account_lockout",
+    "text": "I reset my password, but I still can’t sign in. My shift starts in 10 minutes.",
+    "expected_mock_triage": {"category": "login", "priority": "high", "review_required": true}
+  },
+  {
+    "name": "software_install",
+    "text": "Please install the approved diagram application on my laptop.",
+    "expected_mock_triage": {"category": "software_install", "priority": "normal", "review_required": false}
+  },
+  {
+    "name": "general_information",
+    "text": "Where can I find printer guidance? No rush.",
+    "expected_mock_triage": {"category": "other", "priority": "low", "review_required": false}
+  }
+]

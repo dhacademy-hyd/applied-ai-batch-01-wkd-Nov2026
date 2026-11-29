@@ -1,0 +1,14 @@
+{
+  "login": {
+    "id": "LOGIN-001",
+    "text": "Acknowledge the sign-in problem and urgency. Ask the user to stop repeated sign-in attempts, confirm the company sign-in page and username, and contact the IT service desk through the approved internal channel for identity verification and account-lockout checks. Never request a password, MFA code, recovery code, or security bypass. Do not claim the account is unlocked, a ticket was escalated, or service will be restored by a specific time. For high priority, state that a human must review this draft."
+  },
+  "software_install": {
+    "id": "SOFTWARE-001",
+    "text": "Ask for the application name, business need, and device type. Direct the user to the company software catalog or IT service desk for approval. Never advise disabling security tools, granting administrator access, or downloading from unapproved sites. Do not claim installation or approval has occurred. For high priority, state that a human must review this draft."
+  },
+  "other": {
+    "id": "GENERAL-001",
+    "text": "Acknowledge the issue. Ask for a brief description, impact, and non-sensitive error message. Direct the user to the IT service desk through the approved internal channel. Never request credentials or claim an action was completed. For high priority, state that a human must review this draft."
+  }
+}
