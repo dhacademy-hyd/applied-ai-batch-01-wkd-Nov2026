@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="780" viewBox="0 0 1320 780" role="img" aria-labelledby="title description">
+  <title id="title">AI Newsletter Generator architecture</title>
+  <desc id="description">React submits four URLs to FastAPI, which streams activity and the final outcome by request ID. The backend extracts the four article texts, summarizes them in parallel using DeepSeek, drafts the newsletter with Gemini, and reviews it against the original texts using GPT-5.4 Mini. The writer can revise twice. The evaluator can retry a formatting failure once on the same draft. FastAPI releases the newsletter and four source links only on approval.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#426458"/>
+    </marker>
+    <marker id="revise" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#9a5b12"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #17362c; }
+      .title { font-size: 40px; font-weight: 740; letter-spacing: -1px; }
+      .subtitle { font-size: 17px; fill: #49665b; }
+      .heading { font-size: 23px; font-weight: 720; }
+      .body { font-size: 17px; fill: #365449; }
+      .small { font-size: 15px; fill: #385a4c; }
+      .label { font-size: 15px; font-weight: 670; }
+      .model { font-size: 16px; font-weight: 650; fill: #16574a; }
+      .box { fill: #fff; stroke: #c1d4cb; stroke-width: 1.5; }
+      .arrow { fill: none; stroke: #426458; stroke-width: 2; marker-end: url(#arrow); }
+      .revise { fill: none; stroke: #9a5b12; stroke-width: 2.2; marker-end: url(#revise); }
+      .revise-text { font-size: 16px; font-weight: 670; fill: #824a10; }
+      .footer { fill: #dceee4; font-size: 17px; }
+    </style>
+  </defs>
+
+  <rect width="1320" height="780" fill="#f4f8f5"/>
+  <text x="62" y="61" class="title">AI Newsletter Generator</text>
+  <text x="64" y="92" class="subtitle">Application architecture</text>
+
+  <rect class="box" x="64" y="150" width="235" height="145" rx="14"/>
+  <text x="84" y="186" class="heading">React + Vite</text>
+  <text x="84" y="217" class="body">Four URLs in the browser</text>
+  <text x="84" y="243" class="body">Live activity and model IDs</text>
+  <text x="84" y="269" class="body">Standalone mock replay</text>
+
+  <rect class="box" x="355" y="150" width="227" height="145" rx="14"/>
+  <text x="375" y="186" class="heading">FastAPI</text>
+  <text x="375" y="217" class="body">POST /api/newsletter</text>
+  <text x="375" y="243" class="body">Assigns the request ID</text>
+  <text x="375" y="269" class="body">Streams and logs events</text>
+
+  <rect class="box" x="638" y="150" width="257" height="145" rx="14"/>
+  <text x="658" y="186" class="heading">Article extraction</text>
+  <text x="658" y="217" class="body">Validates public destinations</text>
+  <text x="658" y="243" class="body">Enforces fetch limits</text>
+  <text x="658" y="269" class="body">Extracts main text as A1–A4</text>
+
+  <rect class="box" x="952" y="150" width="303" height="145" rx="14"/>
+  <text x="972" y="186" class="heading">Article sources</text>
+  <text x="972" y="217" class="body">Public HTML in OpenRouter mode</text>
+  <text x="972" y="243" class="body">Local fixtures in backend demo</text>
+
+  <path class="arrow" d="M299 189H355"/>
+  <path class="arrow" d="M355 257H299"/>
+  <path class="arrow" d="M582 223H638"/>
+  <path class="arrow" d="M895 223H952"/>
+  <text x="327" y="136" text-anchor="middle" class="label">Four URLs</text>
+  <text x="327" y="321" text-anchor="middle" class="label">NDJSON events</text>
+
+  <rect x="354" y="395" width="900" height="279" rx="18" fill="#eaf4ee" stroke="#b8d0c2" stroke-width="1.5"/>
+  <text x="376" y="425" class="heading">LangChain workflow</text>
+
+  <rect class="box" x="376" y="447" width="235" height="113" rx="12"/>
+  <text x="395" y="479" class="heading">Summarizer</text>
+  <text x="395" y="506" class="body">Four parallel calls</text>
+  <text x="395" y="536" class="model">DeepSeek V4.1 Flash</text>
+
+  <rect class="box" x="665" y="447" width="235" height="113" rx="12"/>
+  <text x="684" y="479" class="heading">Writer</text>
+  <text x="684" y="506" class="body">Drafts with A1–A4 citations</text>
+  <text x="684" y="536" class="model">Gemini 3.5 Flash</text>
+
+  <rect class="box" x="954" y="447" width="278" height="113" rx="12"/>
+  <text x="973" y="479" class="heading">Evaluator</text>
+  <text x="973" y="506" class="body">Checks claims and citations</text>
+  <text x="973" y="536" class="model">GPT-5.4 Mini</text>
+
+  <path class="arrow" d="M704 295V352H624V438H566V447"/>
+  <text x="615" y="340" text-anchor="middle" class="small">Article texts A1–A4</text>
+  <path class="arrow" d="M815 295V370H1093V447" stroke-dasharray="6 5"/>
+  <text x="958" y="358" text-anchor="middle" class="small">Full extracted texts for review</text>
+  <path class="arrow" d="M611 495H665"/>
+  <path class="arrow" d="M900 495H954"/>
+  <path class="revise" d="M1045 560V608H782V560"/>
+  <text x="914" y="633" text-anchor="middle" class="revise-text">Revise with feedback and excerpts · up to twice</text>
+  <text x="1100" y="585" class="small">One format retry</text>
+  <text x="1100" y="605" class="small">per draft</text>
+
+  <rect class="box" x="64" y="447" width="235" height="141" rx="14"/>
+  <text x="84" y="480" class="heading">Streamed outcome</text>
+  <text x="84" y="510" class="body">Pass → newsletter + links</text>
+  <text x="84" y="536" class="body">Failure → stage and reason</text>
+  <text x="84" y="562" class="small">FastAPI · Same request ID</text>
+  <path class="arrow" d="M183 447V295"/>
+  <path class="arrow" d="M1224 560V653H289V588"/>
+  <text x="596" y="640" text-anchor="middle" class="small">Approval or terminal failure</text>
+
+  <rect x="354" y="699" width="900" height="50" rx="12" fill="#203f35"/>
+  <text x="376" y="730" class="footer"><tspan font-weight="700" fill="#fff">OpenRouter</tspan><tspan> · One backend API key, three configurable models. Backend demo uses deterministic responses.</tspan></text>
+</svg>
