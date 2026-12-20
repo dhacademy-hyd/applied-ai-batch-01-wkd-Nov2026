@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laptop Finder for Local AI</title>
+  <link rel="icon" type="image/png" href="/static/laptop-finder-logo.png">
+  <link rel="stylesheet" href="/static/lab.css?v=retrieval-lessons">
+  <script type="module" src="/static/lab.js?v=retrieval-lessons"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to search</a>
+  <header class="masthead">
+    <div class="wrap masthead-layout">
+      <div class="masthead-brand">
+        <img class="masthead-logo" src="/static/laptop-finder-logo.png" alt="" width="56" height="56">
+        <div>
+          <h1>Laptop Finder for Local AI</h1>
+          <p class="masthead-description">Compare three retrieval methods on the same fictional laptop catalog.</p>
+          <p class="index-status" id="index-status" role="status">Checking the local index…</p>
+        </div>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#main" data-study="search">Search</a>
+        <a href="#evaluation" data-study="evaluation">Preset evaluation</a>
+        <a href="#metrics" data-study="vectors">Vector metrics</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap lab-shell">
+  <main id="main">
+    <section class="panel search-panel" aria-labelledby="search-title">
+      <h2 id="search-title"><button class="study-trigger" type="button" data-study="search">Search the catalog</button></h2>
+      <form id="search-form">
+        <fieldset id="search-fields" disabled>
+          <label class="query-label" for="query">Search query</label>
+          <div class="query-row">
+            <input id="query" name="query" maxlength="500" required placeholder="Try a workload or an exact SKU">
+            <button type="submit" class="primary">Search</button>
+          </div>
+          <div class="options">
+            <label>Chunking strategy
+              <select name="strategy" id="strategy">
+                <option value="headings">Markdown headings</option>
+                <option value="fixed">Fixed size + overlap</option>
+              </select>
+            </label>
+            <label>Minimum dedicated VRAM (GB)
+              <input id="min-vram" name="min_vram" type="number" min="0" step="1" placeholder="Any">
+            </label>
+            <label>Maximum weight (kg)
+              <input id="max-weight" name="max_weight" type="number" min="0.01" step="0.01" placeholder="Any">
+            </label>
+          </div>
+          <p class="help" id="strategy-help"></p>
+          <div class="control-notes">
+            <button class="study-trigger" type="button" data-study="chunking">Chunking notes</button>
+            <button class="study-trigger" type="button" data-study="filters">Filter notes</button>
+          </div>
+          <div class="depth-control">
+            <div class="depth-label">
+              <label for="top-k">Results per method (K)</label>
+              <output for="top-k" id="top-k-value">3</output>
+            </div>
+            <input id="top-k" name="k" type="range" min="1" max="6" step="1" value="3">
+            <div class="depth-steps" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <button class="study-trigger" type="button" data-study="depth">How K works</button>
+          </div>
+          <div class="preset-area">
+            <p id="preset-label" class="label"><button class="study-trigger" type="button" data-study="presets">Teaching presets</button></p>
+            <div class="presets" id="presets" role="group" aria-labelledby="preset-label"></div>
+            <div id="expectation" class="expectation" hidden></div>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="section-heading">
+        <h2 id="results-title"><button class="study-trigger" type="button" id="results-heading" data-study="results">Top 3 passages</button></h2>
+        <p class="help" id="search-status" role="status"></p>
+      </div>
+      <div class="result-grid" id="results">
+        <section class="mode keyword" aria-labelledby="keyword-title">
+          <header class="mode-head"><h3 id="keyword-title"><button class="study-trigger" type="button" data-study="keyword">Keyword</button></h3><p>BM25 score · higher first</p></header>
+          <div class="mode-results" id="keyword-results"></div>
+        </section>
+        <section class="mode semantic" aria-labelledby="semantic-title">
+          <header class="mode-head"><h3 id="semantic-title"><button class="study-trigger" type="button" data-study="semantic">Semantic</button></h3><p>Cosine distance · lower first</p></header>
+          <div class="mode-results" id="semantic-results"></div>
+        </section>
+        <section class="mode hybrid" aria-labelledby="hybrid-title">
+          <header class="mode-head"><h3 id="hybrid-title"><button class="study-trigger" type="button" data-study="hybrid">Hybrid</button></h3><p>RRF score · higher first</p></header>
+          <div class="mode-results" id="hybrid-results"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section panel" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="evaluation-title"><button class="study-trigger" type="button" data-study="evaluation">Preset evaluation</button></h2>
+          <p class="help">Compare hits, precision, and recall against the passages judged relevant for each preset.</p>
+        </div>
+        <div class="evaluation-actions">
+          <div class="depth-control scorecard-depth">
+            <div class="depth-label">
+              <label for="evaluation-k">Scorecard cutoff (K)</label>
+              <output for="evaluation-k" id="evaluation-k-value">3</output>
+            </div>
+            <input id="evaluation-k" type="range" min="1" max="6" step="1" value="3" disabled>
+          </div>
+          <button class="primary" type="button" id="evaluate" disabled>Run all 6 presets</button>
+        </div>
+      </div>
+      <p id="eval-status" role="status"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Preset results">
+        <table>
+          <thead><tr><th scope="col">Preset</th><th scope="col">Judged passages</th><th scope="col">Keyword</th><th scope="col">Semantic</th><th scope="col">Hybrid</th></tr></thead>
+          <tbody id="evaluation-rows"></tbody>
+          <tfoot id="evaluation-total"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="section panel" id="metrics" aria-labelledby="metrics-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="metrics-title"><button class="study-trigger" type="button" data-study="vectors">Vector metrics</button></h2>
+          <p class="help" id="metric-context"></p>
+        </div>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Vector metric comparison">
+        <table>
+          <thead><tr><th scope="col">Candidate</th><th scope="col">Vector</th><th scope="col">Cosine similarity<br><small>Higher first</small></th><th scope="col">Dot product<br><small>Higher first</small></th><th scope="col">Euclidean distance<br><small>Lower first</small></th></tr></thead>
+          <tbody id="metric-rows"></tbody>
+          <tfoot id="metric-order"></tfoot>
+        </table>
+      </div>
+      <p class="help metric-foot">Chroma returns cosine distance, calculated as 1 − cosine similarity.</p>
+    </section>
+  </main>
+    <aside class="study-notes" id="study-notes" aria-labelledby="study-title" hidden>
+      <header class="study-notes-header">
+        <p>Study notes</p>
+        <button type="button" class="study-close" id="study-close">Close</button>
+      </header>
+      <h2 id="study-title" tabindex="-1"></h2>
+      <div id="study-content"></div>
+    </aside>
+  </div>
+</body>
+</html>
