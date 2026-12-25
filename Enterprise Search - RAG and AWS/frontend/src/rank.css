@@ -1,0 +1,175 @@
+.rank-tool {
+  border-block: 1px solid #dfe5ea;
+  margin: 14px 0;
+  padding: 14px 0;
+  display: grid;
+  gap: 8px;
+}
+.rank-tool label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rank-tool input {
+  width: 17px;
+  height: 17px;
+  accent-color: #106c62;
+}
+.rank-tool button {
+  padding: 8px 10px;
+  background: #edf7f5;
+  color: #10594e;
+  border: 1px solid #baded8;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rank-tool button:hover {
+  background: #d5efeb;
+}
+.rank-list {
+  max-height: 380px;
+  overflow: auto;
+  font-size: 13px;
+}
+.rank-list > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  border-bottom: 1px solid #dfe5ea;
+}
+.rank-list small {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #506073;
+}
+.rank-list .picked {
+  background: #e0f5ee;
+  color: #0a564b;
+}
+.tabs {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.comparison {
+  padding: 18px 0;
+  min-width: 0;
+}
+.comparison p {
+  font-size: 13px;
+  color: #52685e;
+  line-height: 1.5;
+}
+.compare-scroll {
+  overflow: auto;
+  max-height: 62vh;
+  border: 1px solid #dae6df;
+  border-radius: 10px;
+}
+.comparison table {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 590px;
+  font-size: 13px;
+  line-height: 1.45;
+  border-spacing: 0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.comparison th,
+.comparison td {
+  vertical-align: top;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #dae6df;
+}
+.comparison th:first-letter {
+  text-transform: uppercase;
+}
+.comparison thead th {
+  position: sticky;
+  top: 0;
+  background: #12564b;
+  color: white;
+  z-index: 1;
+}
+.comparison tbody th {
+  color: #22483e;
+  background: #f2f8f6;
+  position: sticky;
+  left: 0;
+}
+.comparison tbody tr:nth-child(even) {
+  background: #f7faf9;
+}
+.rank-tool select {
+  max-width: 100%;
+  width: 100%;
+  padding: 6px;
+}
+.guard-tool,
+.guard-checks {
+  border: 1px solid #c9ded7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  background: #f3faf7;
+  color: #165347;
+  font-size: 13px;
+}
+.guard-tool > div,
+.guard-checks > div,
+.guard-tool label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.guard-tool label {
+  font-weight: 700;
+  cursor: pointer;
+}
+.guard-tool input {
+  accent-color: #116047;
+  width: 17px;
+  height: 17px;
+}
+.guard-tool button {
+  background: white;
+  border: 1px solid #adcec0;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #125747;
+  font-weight: 600;
+}
+.guard-tool button:hover {
+  background: #deefe7;
+}
+.guard-tool small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.guard-checks > div {
+  border-top: 1px solid #17433722;
+  padding-top: 8px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.guard-checks.stopped {
+  background: #fff7ed;
+  border-color: #edc498;
+  color: #863e0c;
+}
+.guard-checks p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}

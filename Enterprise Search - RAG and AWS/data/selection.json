@@ -1,0 +1,109 @@
+{
+  "repository": "onyx-dot-app/EnterpriseRAG-Bench",
+  "commit": "d36685e273713975ee20299bbf1ab64165575b3c",
+  "opening": "qst_0346",
+  "question_ids": [
+    "qst_0346",
+    "qst_0001",
+    "qst_0063",
+    "qst_0073",
+    "qst_0341",
+    "qst_0421",
+    "qst_0427",
+    "qst_0481",
+    "qst_0486"
+  ],
+  "questions_sha256": "f9524b9157cd43aae36b99333a124738804306ea6d07f332d49faa6d3d147905",
+  "documents": [
+    {
+      "id": "dsid_0c504258cd0c432d898e6711fb90eaf6",
+      "path": "generated_data/sources/jira/customer-support/SUP-3812-northwind-dedicated-latency-spike-during-interview-window.json",
+      "sha256": "f86a0c51190aba9ead90d16c5cf7f4782216916e0c9d4d60fc9a0157434e5158"
+    },
+    {
+      "id": "dsid_5cd60d30f77441c082187f1a47547637",
+      "path": "generated_data/sources/github/redwood-docs/pr-4879-publish-northwind-customer-story-and-metrics-disclaimer.json",
+      "sha256": "ddca3bb93aba6fdd8782e6155238f07d00d56d0bc8f060c3215ae1f516627ed9"
+    },
+    {
+      "id": "dsid_6a29c54058c041cf8db781f195e6b1cc",
+      "path": "generated_data/sources/gmail/michael_grant/20251004-northwind-public-case-study-and-logo-approval.json",
+      "sha256": "8dfce0ed057d31230d3e92bf6b79b9f2f5447cf6917738087a4a73704e0266f5"
+    },
+    {
+      "id": "dsid_ae068ee4aa9640159427cd941bef0238",
+      "path": "generated_data/sources/github/pr-18421-multipart-file-validation-limits.json",
+      "sha256": "e33b506dbe008574490a55b21c0637a50929580d7c56ff860bebc1fcc2010d43"
+    },
+    {
+      "id": "dsid_4b0f5e573e5e4ce8bbbcf370c3ea7eaa",
+      "path": "generated_data/sources/hubspot/company-northpoint-signalworks.json",
+      "sha256": "2122fd6716ba360404110e154b54a56eea571d855f1ec6e575fef09b3f8f2a15"
+    },
+    {
+      "id": "dsid_a1e0ff30870f40d7b692aa27bbedc194",
+      "path": "generated_data/sources/gmail/marissa_cole/20260503-marketplace-payout-vat-dispute.json",
+      "sha256": "537907eb109226fc7b08f7d0dd0feb0b11d0fe4e00a3bc00ae7119579f7f6c06"
+    },
+    {
+      "id": "dsid_1980f45c3fb4455f943a2b030892ae90",
+      "path": "generated_data/sources/jira/ops-requests/SUP-18421-enterprise-429-spike-after-priority-routing-rollout.json",
+      "sha256": "a893cbc09ea010f72c799fd840d1aaa8eaec0d73476e12d8bd931a15d72ca2f2"
+    },
+    {
+      "id": "dsid_49fa5cfd95624dbeb6eaa535f9959470",
+      "path": "generated_data/sources/confluence/eng-sre/slo-and-error-budgets/hosted-api-slos-enterprise-route-tiers.json",
+      "sha256": "e0aab1dd9d8a8a2667b5afb049d6a0af1bbccd4d1e075278b0f8b46d89df4b09"
+    },
+    {
+      "id": "dsid_b8ab9778e36543159da49dba3ad9c76d",
+      "path": "generated_data/sources/confluence/eng-infra/runbooks/gpu-interaccount-warm-pool-handoff-protocol.json",
+      "sha256": "ccf2998650af89198deca984d74ca870637eba1b6d58f2ff8838dae436b1a4ad"
+    },
+    {
+      "id": "dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7",
+      "path": "generated_data/sources/confluence/oncall-and-incident-response/runbooks/gpu-warm-pool-cross-account-handoff-runbook-2025.json",
+      "sha256": "3f152698eb1e8f81c5a9c410cab09332f5514efa62d86a1cb2d83cd900420973"
+    },
+    {
+      "id": "dsid_86f033ed92b84f3a8b381d09b0b95357",
+      "path": "generated_data/sources/gmail/lukas_meyer/20270615-po-uuid-invoice-weekly-netterms.json",
+      "sha256": "f73a6b7b765295b429dd7bc0d564c19c516f5801c03c0a364a27b336a0b6e739"
+    },
+    {
+      "id": "dsid_d93aed75845e4a0b8126a80d8a7a5a41",
+      "path": "generated_data/sources/confluence/finance-and-legal/revrec-and-billing/clearedge-health-weekly-invoicing-po-fingerprint-net-terms-2027.json",
+      "sha256": "1fe58cf8a4857ad25b52f59f6c8ef7c0870679a2b0d6e43c403b39f73cf472f6"
+    },
+    {
+      "id": "dsid_f4e0ec9fc27c4e52a55b34af90fcd1b0",
+      "path": "generated_data/sources/fireflies/misc/2026-09-03-chatplay-onboarding-sandbox-demo-streaming-retries.json",
+      "sha256": "b1f5e3c7b94a11fa1e0b7c5728f9c08f839b003b1200bcc8f2f38d35d982bde5"
+    },
+    {
+      "id": "dsid_3b9483f629fd423d81ac49a7efff89c9",
+      "path": "generated_data/sources/jira/internal-support/SUP-208471-harmonized-rate-plan-credit-alloc-reconciliation-discrepancy.json",
+      "sha256": "0f4196df7f47c953c205e73dd837291ae552870d24c03e9279f4c593d6bf6f74"
+    },
+    {
+      "id": "dsid_abfb68dde21f4fd2aa7d70c472447f89",
+      "path": "generated_data/sources/jira/customer-support/SUP-31842-latency-regression-on-long-context-after-runtime-1-21-canary.json",
+      "sha256": "5804cc7d0e20d8da0369461f211995168a936fea68fddc87dcbab5b98c7d3326"
+    },
+    {
+      "id": "dsid_0f9c8d82259c4d5a95bc5865fc492919",
+      "path": "generated_data/sources/github/redwood/pr-28522-fix-regression-in-long-context-prefill-kernel-choice.json",
+      "sha256": "5a5b95a796a94b2b1a2e8aa07074a9c2d27ee3cf0039d1fc3d1a47081c7cc4f6"
+    },
+    {
+      "id": "dsid_5f3a672da4974781a5577b0f3d4993e9",
+      "path": "generated_data/sources/jira/ops-requests/SUP-864999-sliced-ingest-priority-class-throttle-config.json",
+      "sha256": "4ca188bf4b65b2f4d0a816524509d5dea9b0eaa3fb8b302a0580d828907090bb"
+    },
+    {
+      "id": "dsid_8ffbd9fe82df457ca67d4fbc9ff1090c",
+      "path": "generated_data/sources/google_drive/shared_drives/engineering/site-reliability-engineering/sliced-ingest-429s-dedicated-pool-priority-class-debug-notes.json",
+      "sha256": "c3341b1901e9f2881f6bd3ebcf816d9c74a0cf5d6e227cf9ea31e5aecaf9c410"
+    }
+  ]
+}

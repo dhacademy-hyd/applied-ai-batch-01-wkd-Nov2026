@@ -4,8 +4,8 @@
 
 **Trainer:** Dawood Hussain · **DH Academy**
 
-Independent classroom notebooks and local application POCs for Applied AI Engineering.
-Each POC includes its own code, requirements and configuration template. Notebooks contain
+Classroom notebooks, local applications and AWS labs for Applied AI Engineering.
+Each project includes its own setup instructions. Notebooks contain
 their own helper functions and example data; no other notebook or app needs to run first.
 
 ## Sessions
@@ -16,6 +16,7 @@ their own helper functions and example data; no other notebook or app needs to r
 | 02 — LLM Fundamentals and Local Inference | [Open Session 02](Session_02_materials_llm_fundamentals/README.md) |
 | 03 — FastAPI for AI Applications | [Open Session 03](Session_03__FastAPI_for_AI_Applications/README.md) |
 | 04 — FastMCP Application | [Open Session 04](Session_04_FastMcp_Application/README.md) |
+| Enterprise Search — RAG and AWS | [Open the Copilot lab](Enterprise%20Search%20-%20RAG%20and%20AWS/README.md) |
 
 Session 01 includes zero-shot and few-shot prompting, reusable prompt templates, Pydantic
 validation, confidence review, prompt caching, document injection, a local invoice-processing
@@ -127,6 +128,16 @@ Both checks use mocked provider responses and make no live OpenRouter calls. Fol
 REST examples, configuration options, and troubleshooting. When following its original
 trainer-machine path examples, use your cloned `Session_04_FastMcp_Application` folder.
 Stop any earlier session's services before reusing ports 8000 and 8001.
+
+## Enterprise Search — RAG and AWS
+
+[Enterprise Search Copilot](Enterprise%20Search%20-%20RAG%20and%20AWS/README.md) pairs a React UI with FastAPI and LangChain. Follow a question from BM25 and vector retrieval to a cited answer. Compare re-ranking methods, inspect the retrieved passages and run RAGAS evaluation on a saved answer.
+
+- [Start locally with OpenRouter](Enterprise%20Search%20-%20RAG%20and%20AWS/README.md#clean-windows-installation) using Python 3.11 and Node.js 22.12+. Copy the [backend template](Enterprise%20Search%20-%20RAG%20and%20AWS/backend/.env.example) to `backend/.env` and fill in `OPENROUTER_API_KEY`. Local search needs no AWS account.
+- [Explore the Northwind notebook](Enterprise%20Search%20-%20RAG%20and%20AWS/notebooks/Northwind.ipynb) to trace the retrieval workflow.
+- [Deploy the optional AWS lab](Enterprise%20Search%20-%20RAG%20and%20AWS/AWS%20Classroom%20Deployment.md) with EC2, RDS PostgreSQL and pgvector, Secrets Manager, CloudWatch and Bedrock Guardrails. AWS resources and live OpenRouter calls can incur charges. Follow the shutdown instructions after class.
+
+Keep local credentials out of Git. Use Secrets Manager for the deployed app.
 
 ## Set up a Windows laptop
 
