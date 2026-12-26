@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+.container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.15rem; margin-top: 0; }
+h3 { font-size: 0.95rem; }
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 8px; }
+label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 4px; }
+label.full { margin-bottom: 8px; }
+input, textarea { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font: inherit; }
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+td button { margin-right: 6px; }
+.error { color: #b91c1c; }
+.reply { margin-top: 12px; }
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.messages { display: flex; flex-direction: column; gap: 10px; }
+.message {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px;
+  background: #f8fafc;
+}
+.message-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+.message-human .badge { background: #dbeafe; color: #1e40af; }
+.message-ai .badge { background: #dcfce7; color: #166534; }
+.message-tool .badge { background: #fef3c7; color: #92400e; }
+.message-system .badge { background: #ede9fe; color: #5b21b6; }
+.message-index { font-size: 0.7rem; color: #64748b; }
+.message pre { margin: 0; }
+
+.session-row { margin-bottom: 16px; }
+.tool-calls { margin-top: 8px; }
+.tool-calls strong { font-size: 0.75rem; color: #475569; }
+h4 { font-size: 0.85rem; margin: 12px 0 6px; color: #475569; }
+
+.refreshed { font-size: 0.8rem; color: #64748b; align-self: center; }
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+table.summary { margin-bottom: 12px; }
+
+button.danger { background: #dc2626; }
+button.danger:hover { background: #b91c1c; }
+
+.status { font-weight: 600; font-size: 0.85rem; }
+.status-pending { color: #92400e; }
+.status-approved { color: #166534; }
+.status-rejected { color: #b91c1c; }
