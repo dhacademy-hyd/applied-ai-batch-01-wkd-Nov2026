@@ -17,6 +17,7 @@ their own helper functions and example data; no other notebook or app needs to r
 | 03 — FastAPI for AI Applications | [Open Session 03](Session_03__FastAPI_for_AI_Applications/README.md) |
 | 04 — FastMCP Application | [Open Session 04](Session_04_FastMcp_Application/README.md) |
 | Enterprise Search — RAG and AWS | [Open the Copilot lab](Enterprise%20Search%20-%20RAG%20and%20AWS/README.md) |
+| Agentic AI - Basics | [Open the Agentic AI module](Agentic%20AI%20-%20Basics/) |
 
 Session 01 includes zero-shot and few-shot prompting, reusable prompt templates, Pydantic
 validation, confidence review, prompt caching, document injection, a local invoice-processing
@@ -138,6 +139,26 @@ Stop any earlier session's services before reusing ports 8000 and 8001.
 - [Deploy the optional AWS lab](Enterprise%20Search%20-%20RAG%20and%20AWS/AWS%20Classroom%20Deployment.md) with EC2, RDS PostgreSQL and pgvector, Secrets Manager, CloudWatch and Bedrock Guardrails. AWS resources and live OpenRouter calls can incur charges. Follow the shutdown instructions after class.
 
 Keep local credentials out of Git. Use Secrets Manager for the deployed app.
+
+## Agentic AI - Basics
+
+The [Agentic AI classroom module](Agentic%20AI%20-%20Basics/) traces the progression from a basic
+LLM application to tool calling, conversation memory and ReAct, then explores state,
+checkpoints, LangGraph, human approvals, error recovery, idempotency and multi-agent routing.
+
+| Classroom material | What to explore |
+|---|---|
+| [Interactive notebook](Agentic%20AI%20-%20Basics/notebook/stage1_basic_llm_application_stage3_fixed.ipynb) | LLM calls, function calling, multi-turn chat, ReAct, state and persistence, LangGraph and agent architecture. |
+| [Stage 5: Agent failure demo](Agentic%20AI%20-%20Basics/stage5_failure_demo/README.md) | Simulated crashes and persisted progress in a FastAPI + SQLite + React application. |
+| [Stage 8: LangGraph human approval and recovery](Agentic%20AI%20-%20Basics/stage8_langgraph_hitl/README.md) | Interrupt and resume a workflow, inspect checkpoints and retry a failed node. |
+| [Stage 9: Multi-agent systems](Agentic%20AI%20-%20Basics/stage9_multi_agent/README.md) | Supervisor routing, specialized order, returns, fraud review and refund agents, and shared state. |
+
+Open the notebook or one demo folder in VS Code. Create an independent Python virtual
+environment and install that folder's `requirements.txt`. Copy its `.env.example` to `.env`
+and supply your own OpenRouter key if using live model calls. Never commit the real `.env`.
+For the React demos, follow the linked guide to install frontend dependencies and start
+FastAPI and Vite in separate terminals; run one demo at a time to avoid port conflicts.
+Databases and checkpoints are generated locally and notebook outputs have been cleared.
 
 ## Set up a Windows laptop
 
